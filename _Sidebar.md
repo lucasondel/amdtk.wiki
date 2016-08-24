@@ -5,4 +5,6 @@
   * [Generating Lattices](https://github.com/iondel/amdtk/wiki/Generating-Lattices)
   * [Generating Posteriors](https://github.com/iondel/amdtk/wiki/Generating-posteriors)
   * [Labeling Data](https://github.com/iondel/amdtk/wiki/Labeling-Data)
+  * [Viterbi Training](https://github.com/iondel/amdtk/wiki/Viterbi-Training)
+
 
