@@ -3,6 +3,7 @@
 * [Generating Lattices](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-lattices)
 * [Generating Posteriors](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-posteriors)
 * [Labeling Data](https://github.com/iondel/amdtk/wiki/How-To-Use#labeling-data)
+* [Viterbi Training](https://github.com/iondel/amdtk/wiki/How-To-Use#lviterbi-training)
 
 # Standard Phone-Loop Model
 The standard model used by AMDTK for discovering acoustic unit is a Bayesian phone-loop model. We abuse the notation and refer to phone as "unit" though there is no guarantee that the model will learn an exact mapping unit to phone. Each unit is represented by a left-to-right HMM and is embedded into a loop structure. The phone-loop model represent a truncated Dirichlet Process (DP) where the atoms are the priors over the HMM representing the units. Each Gaussian component has a normal Gamma-Prior, mixture weights have a Dirichlet prior. The weights of the mixture of unit, sampled from the DP, can be seen as a unigram language model over the unit. Henceforth, we should refer to this standard unit-loop model as the **unigram AUD model** where AUD stands for Acoustic Unit Discovery. For more details about this model please see: [Variational Inference for Acoustic Unit Discovery](http://www.sciencedirect.com/science/article/pii/S1877050916300473). Please note that differing from the paper, the model has no prior over the unit-HMM transition probabilities as we found experimentally that learning the transitions is time consuming and does not improve the accuracy of the model.
@@ -85,3 +86,10 @@ Once a phone-loop model has been trained, it can be used to label new data by ru
 utils/phone_loop_label.sh setup.sh parallel_opts keys_file model_in_dir output_dir
 ```
 For each utterance specified in `keys_file`, we compute the best path using the viterbi algorithm. The output is stored in `output_dir/key.lab` in [HTK label file format](http://www.ee.columbia.edu/ln/LabROSA/doc/HTKBook21/node82.html).
+
+# Viterbi Training
+When training the phone-loop model with the Variational algorithm, the statistics for updating the model parameters are computed on all possible paths. However, in certain situation we cannot afford to compute the probability of all possible sequence of units. A possible approximation is to re-estimate the model parameters on the supposed best sequence of units per utterance. This can be done by first generating the best path sequence for a set of utterances. Each sequence should be store in [HTK label file format](http://www.ee.columbia.edu/ln/LabROSA/doc/HTKBook21/node82.html). The algorithm will not make use of the timing information this is not necessary to provide this information. Then the model can be retrained by running:
+```
+utils/phone_loop_train_1best.sh setup.sh parallel_opts keys_file model_in_dir labels_dir output_dir
+```
+For each entry `key` of the `keys_file` we expect the corresponding file to exists `labels_dir/key.lab`. Other arguments are defined as usual.
