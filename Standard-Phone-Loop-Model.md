@@ -8,7 +8,7 @@ To create a unigram AUD model run:
 ```
 utils/phone_loop_create.sh setup.sh keys_file output_directory 
 ```
-Internally, this script will proceed in two steps. First, it will estimate the mean **m** and variance **v** of the set of features define by `keys_file`. Then, it will create a phone-loop model where the posterior mean of the Gaussian will be initialized by randomly sampling point from a Gaussian with mean **m** and variance **v**. Other parameters of the posteriors distribution are initialized to same value as their respective prior. The prior values should be defined in the setup files:
+Internally, this script will proceed in two steps. First, it will estimate the mean **m** and variance **v** of the set of features define by `keys_file`. Then, it will create a phone-loop model where the posterior mean of the Gaussian will be initialized by randomly sampling point from a Gaussian with mean **m** and variance **v**. Other parameters of the posteriors distribution are initialized to same value as their respective prior. The prior values should be defined in the `setup.sh` file:
 ```
 sil_ngauss=10
 concentration=1
