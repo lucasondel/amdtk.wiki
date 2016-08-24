@@ -1,6 +1,6 @@
 # Content
 * [Creating a Standard Unit-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#creating-a-standard-unit-loop-model)
 
-## Creating a Standard Unit-Loop Model
+## Standard Unit-Loop Model
 
-Description
+The standard model used by AMDTK for discovering acoustic unit is a Bayesian unit-loop model. Each unit is represented by a left-to-right HMM and is embedded into a loop structure. The unit-loop model represent a truncated Dirichlet Process (DP) where the atoms are the priors over the HMM representing the units. Each Gaussian component has a normal Gamma-Prior, mixture weights have a Dirichlet prior. The weights of the mixture of unit, sampled from the DP, can be seen as a unigram language model over the unit. Henceforth, we should refer to this standard unit-loop model as the **unigram AUD model** wher AUD stands for Acoustic Unit Discovery. For more details about this model please see: <http://www.sciencedirect.com/science/article/pii/S1877050916300473>
