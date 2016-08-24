@@ -29,4 +29,4 @@ where:
 * `alphas` is the hyper-parameters of the symmetric Dirichlet prior of the GMM's weight for each state.
 * `kappa` is the scaling coefficient of the precision in the Normal-Gamma prior.
 * `a` is the shape parameter of the Gamma distributions.
-* `b` (times the variance **v**) is the rate parameters of the Gamma distributions.
+* `b` (times the variance **v**) is the rate parameter of the Gamma distributions.
