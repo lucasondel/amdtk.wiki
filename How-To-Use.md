@@ -1,4 +1,4 @@
-# Content
+# Contents
 * [Standard Phone-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model)
 * [Generating Lattices](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-lattices)
 * [Generating Posteriors](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-posteriors)
