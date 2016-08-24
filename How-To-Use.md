@@ -24,5 +24,12 @@ a=3
 b=3 
 ```
 where:
-* `sil_ngauss` is the number of Gaussian for the silence model. If this parameter is greater than 0, then the model assume that each utterance is starting and ending in the silence model. The silence model is a left-to-right HMM with the same number of states as for the other units but each state share the same GMM. When set to 0 then the model does not include any silence model and the utterance can start/begin in any unit.
+* `sil_ngauss` is the number of Gaussian for the silence model. If this parameter is greater than 0, then the model assume that each utterance is starting and ending in the silence model. The silence model is a left-to-right HMM with the same number of states as for the other units but each state share the same GMM. When set to 0 the model does not include any silence model and the utterance can start/begin in any unit.
 * `concentration` is the concentration parameter of the DP. Large concentration will allow the model to have more units whereas small values will constrain the model to use only a small set of units.
+* `truncation` is number unit of model to approximate the infinite mixture defined by the DP. Informally, this parameters defines the maximum number of units discovered during the training.
+* `nstates` is the number of states in each unit-HMM. When set to 1, the model then reduced to a simple GMM model.
+* `ncomponents` is the number of Gaussian components per states. 
+* `alphas` is the hyper-parameters of the symmetric Dirichlet prior of the GMM's weight for each state.
+* `kappa` is the scaling coefficient of the precision in the Normal-Gamma prior.
+* `a` is the shape parameter of the Gamma distributions.
+* `b` is the rate parameters of the Gamma distributions.
