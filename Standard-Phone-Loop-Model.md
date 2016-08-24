@@ -4,7 +4,7 @@ The standard model used by AMDTK for discovering acoustic unit is a Bayesian pho
 
 ## Creating the model
 
-To create a unigram AUD model you can run for instance:
+To create a unigram AUD model run:
 ```
 utils/phone_loop_create.sh setup.sh keys_file output_directory 
 ```
@@ -30,3 +30,10 @@ where:
 * `kappa` is the scaling coefficient of the precision in the Normal-Gamma prior.
 * `a` is the shape parameter of the Gamma distributions.
 * `b` (times the variance **v**) is the rate parameter of the Gamma distributions.
+
+## Training 
+The phone-loop by the Variational EM algorithm by running:
+```
+utils/phone_loop_train.sh setup.sh parallel_opts niter model_in_dir model_out_dir 
+```
+This will run the Variational EM algorithm for `niter` iterations.
