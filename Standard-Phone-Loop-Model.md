@@ -32,7 +32,7 @@ where:
 * `b` (times the variance **v**) is the rate parameter of the Gamma distributions.
 
 ## Training 
-The phone-loop by the Variational EM algorithm by running:
+The phone-loop can be trained by the Variational EM algorithm by running:
 ```
 utils/phone_loop_train.sh setup.sh parallel_opts niter model_in_dir model_out_dir 
 ```
