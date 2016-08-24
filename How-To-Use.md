@@ -2,7 +2,7 @@
 * [Standard Phone-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model)
 * [Generating Lattices](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-lattices)
 * [Generating Posteriors](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-posteriors)
-* [Labeling Data](https://github.com/iondel/amdtk/wiki/Labeling-Data)
+* [Labeling Data](https://github.com/iondel/amdtk/wiki/How-To-Use#labeling-data)
 
 # Standard Phone-Loop Model
 The standard model used by AMDTK for discovering acoustic unit is a Bayesian phone-loop model. We abuse the notation and refer to phone as "unit" though there is no guarantee that the model will learn an exact mapping unit to phone. Each unit is represented by a left-to-right HMM and is embedded into a loop structure. The phone-loop model represent a truncated Dirichlet Process (DP) where the atoms are the priors over the HMM representing the units. Each Gaussian component has a normal Gamma-Prior, mixture weights have a Dirichlet prior. The weights of the mixture of unit, sampled from the DP, can be seen as a unigram language model over the unit. Henceforth, we should refer to this standard unit-loop model as the **unigram AUD model** where AUD stands for Acoustic Unit Discovery. For more details about this model please see: [Variational Inference for Acoustic Unit Discovery](http://www.sciencedirect.com/science/article/pii/S1877050916300473). Please note that differing from the paper, the model has no prior over the unit-HMM transition probabilities as we found experimentally that learning the transitions is time consuming and does not improve the accuracy of the model.
@@ -78,3 +78,10 @@ Naturally the posteriors tend to be very sharp, assigning all the probability ma
 post_ac_weight=0.1
 ```
 In a nutshell, when `post_ac_weight` is greater than or equal to 1, the posteriors will be very sharp whereas when it is set to values between 0 and 1 the posteriors will be smoother.
+
+# Labeling Data
+Once a phone-loop model has been trained, it can be used to label new data by running:
+```
+utils/phone_loop_label.sh setup.sh parallel_opts keys_file model_in_dir output_dir
+```
+For each utterance specified in `keys_file`, we compute the best path using the viterbi algorithm. The output is stored in `output_dir/key.lab` in [HTK label file format](http://www.ee.columbia.edu/ln/LabROSA/doc/HTKBook21/node82.html).
