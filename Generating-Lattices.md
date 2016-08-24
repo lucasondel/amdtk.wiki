@@ -1,4 +1,4 @@
-# Generating lattices
+# Generating Lattices
 The phone-loop model can be used to create lattices by running:
 ```
 utils/create_lattices_db.sh setup.sh parallel_opts keys_file model_dir output_dir
