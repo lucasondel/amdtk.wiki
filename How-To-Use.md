@@ -7,3 +7,7 @@ The standard model used by AMDTK for discovering acoustic unit is a Bayesian pho
 
 ### Creating the model
 
+To create a unigram AUD model you can run for instance:
+```
+utils/phone_loop_create.sh setup.sh keys_file output_directory 
+```
