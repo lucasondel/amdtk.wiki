@@ -8,7 +8,10 @@ The lattices are created by first generating the posteriors of the GMMs of the p
  beam_thresh=0.0
  penalty=-1
  gscale=1
- latt_count_order=3
- sfx="bt${beam_thresh}_p${penalty}_gs${gscale}"
  conf_latt_dir="${root}/${model_type}/conf_lattices"
 ```
+where:
+* `beam-thresh` is the pruning threshold
+* `penalty` is the inter model transition penalty (in the log domain)
+* `gscale` is the grammar scale factor 
+* `conf_latt_dir` is the directory where should be store the HTK lattice configuration file
