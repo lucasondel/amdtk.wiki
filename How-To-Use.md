@@ -1,5 +1,5 @@
 # Content
-* [Creating a Standard Unit-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#creating-a-standard-unit-loop-model)
+* [Standard Phone-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model)
 
 ## Standard Phone-Loop Model
 
