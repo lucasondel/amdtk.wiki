@@ -1,5 +1,7 @@
 # Contents
 * [Standard Phone-Loop Model](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model)
+  * [Creating the Model](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model#creating-the-model)
+  * [Training](https://github.com/iondel/amdtk/wiki/How-To-Use#standard-phone-loop-model#training)
 * [Generating Lattices](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-lattices)
 * [Generating Posteriors](https://github.com/iondel/amdtk/wiki/How-To-Use#generating-posteriors)
 * [Labeling Data](https://github.com/iondel/amdtk/wiki/How-To-Use#labeling-data)
