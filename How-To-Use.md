@@ -42,7 +42,7 @@ The phone-loop can be trained by the Variational EM algorithm by running:
 ```
 utils/phone_loop_train.sh setup.sh parallel_opts niter model_in_dir model_out_dir 
 ```
-This will run the Variational EM algorithm for `niter` iterations.
+This will run the Variational EM algorithm for `niter` iterations. Eventually, it is possible to apply some acoustic scaling during the the training. The acoustic scale for the training of the unigram model is defined as `unigram_ac_weight` in your `setup.sh` file. A value of 1 correspond to the standard VB algorithm.  
 
 # Generating Lattices
 
